@@ -1,0 +1,53 @@
+/* Settings Tabs */
+.settings-tabs {
+  display: flex;
+  gap: var(--space-2);
+  background: var(--bg-secondary);
+  padding: var(--space-1);
+  border-radius: var(--radius-md);
+  width: fit-content;
+}
+
+.settings-card {
+  max-width: 640px;
+}
+
+.settings-form {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-5);
+}
+
+.invite-form {
+  display: flex;
+  gap: var(--space-3);
+  align-items: flex-end;
+}
+
+.invite-form .form-input {
+  flex: 1;
+}
+
+.invite-form .form-select {
+  width: 120px;
+}
+
+@media (max-width: 768px) {
+  .settings-tabs {
+    width: 100%;
+  }
+
+  .settings-tabs .report-tab {
+    flex: 1;
+    text-align: center;
+  }
+
+  .invite-form {
+    flex-direction: column;
+  }
+
+  .invite-form .form-input,
+  .invite-form .form-select {
+    width: 100%;
+  }
+}
