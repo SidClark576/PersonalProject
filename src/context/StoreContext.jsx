@@ -57,6 +57,7 @@ export function StoreProvider({ children }) {
     setActiveStore,
     loading,
     userRole: activeStore?.role || userProfile?.role || 'staff',
+    currency: activeStore?.currency || 'USD',
   };
 
   return (

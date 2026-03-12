@@ -4,10 +4,11 @@ import { useStore } from '../context/StoreContext';
 import { subscribeProducts, addProduct, updateProduct, deleteProduct } from '../services/firestore';
 import ProductModal from '../components/common/ProductModal';
 import ConfirmModal from '../components/common/ConfirmModal';
+import { formatCurrency } from '../utils/currencyFormatter';
 import './ProductsPage.css';
 
 export default function ProductsPage() {
-  const { activeStore, userRole } = useStore();
+  const { activeStore, userRole, currency } = useStore();
   const [products, setProducts] = useState([]);
   const [search, setSearch] = useState('');
   const [categoryFilter, setCategoryFilter] = useState('');
@@ -157,7 +158,7 @@ export default function ProductsPage() {
                   </td>
                   <td><code className="product-sku">{product.sku}</code></td>
                   <td>{product.category || '—'}</td>
-                  <td>${Number(product.price || 0).toFixed(2)}</td>
+                  <td>{formatCurrency(product.price || 0, currency)}</td>
                   <td>
                     <span className={`stock-count ${product.isLowStock ? 'stock-low' : ''}`}>
                       {product.currentStock}

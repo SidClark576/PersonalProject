@@ -3,10 +3,11 @@ import { Link } from 'react-router-dom';
 import { useStore } from '../context/StoreContext';
 import { useAuth } from '../context/AuthContext';
 import { subscribeProducts, subscribeStockMovements, subscribeInsights } from '../services/firestore';
+import { formatCurrency } from '../utils/currencyFormatter';
 import './DashboardPage.css';
 
 export default function DashboardPage() {
-  const { activeStore } = useStore();
+  const { activeStore, currency } = useStore();
   const { currentUser } = useAuth();
   const [products, setProducts] = useState([]);
   const [movements, setMovements] = useState([]);
@@ -41,11 +42,7 @@ export default function DashboardPage() {
     return d.toDateString() === today.toDateString();
   });
 
-  const formatCurrency = (val) => {
-    if (val >= 1000000) return `$${(val / 1000000).toFixed(1)}M`;
-    if (val >= 1000) return `$${(val / 1000).toFixed(1)}K`;
-    return `$${val.toFixed(2)}`;
-  };
+  // KPI calculations
 
   if (loading) {
     return <div className="loading-page"><div className="spinner"></div></div>;
@@ -67,7 +64,7 @@ export default function DashboardPage() {
         </div>
         <div className="kpi-card" style={{ '--kpi-color': 'var(--color-success)' }}>
           <div className="kpi-icon" style={{ background: 'var(--color-success-bg)' }}>💰</div>
-          <div className="kpi-value">{formatCurrency(totalStockValue)}</div>
+          <div className="kpi-value">{formatCurrency(totalStockValue, currency)}</div>
           <div className="kpi-label">Stock Value</div>
         </div>
         <div className="kpi-card" style={{ '--kpi-color': lowStockProducts.length > 0 ? 'var(--color-warning)' : 'var(--color-success)' }}>

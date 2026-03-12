@@ -6,12 +6,13 @@ import {
   getProduct, updateProduct,
   addStockMovement, subscribeStockMovements,
 } from '../services/firestore';
+import { formatCurrency } from '../utils/currencyFormatter';
 import './ProductDetailPage.css';
 
 export default function ProductDetailPage() {
   const { id } = useParams();
   const navigate = useNavigate();
-  const { activeStore, userRole } = useStore();
+  const { activeStore, userRole, currency } = useStore();
   const { currentUser } = useAuth();
 
   const [product, setProduct] = useState(null);
@@ -163,7 +164,7 @@ export default function ProductDetailPage() {
               </div>
               <div className="form-row">
                 <div className="form-group">
-                  <label className="form-label">Price ($)</label>
+                  <label className="form-label">Price</label>
                   <input
                     className="form-input"
                     type="number"
@@ -199,7 +200,7 @@ export default function ProductDetailPage() {
               </div>
               <div className="detail-field">
                 <span className="detail-label">Price</span>
-                <span>${Number(product.price || 0).toFixed(2)}</span>
+                <span>{formatCurrency(product.price || 0, currency)}</span>
               </div>
               <div className="detail-field">
                 <span className="detail-label">Unit</span>

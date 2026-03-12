@@ -2,10 +2,11 @@ import { useState, useEffect, useRef } from 'react';
 import { useStore } from '../context/StoreContext';
 import { subscribeProducts, subscribeStockMovements } from '../services/firestore';
 import { exportToCSV, exportToPDF } from '../utils/export';
+import { formatCurrency } from '../utils/currencyFormatter';
 import './ReportsPage.css';
 
 export default function ReportsPage() {
-  const { activeStore } = useStore();
+  const { activeStore, currency } = useStore();
   const [products, setProducts] = useState([]);
   const [movements, setMovements] = useState([]);
   const [loading, setLoading] = useState(true);
@@ -78,7 +79,7 @@ export default function ReportsPage() {
         p.name,
         p.sku,
         p.category || '—',
-        `$${Number(p.price || 0).toFixed(2)}`,
+        formatCurrency(p.price || 0, currency),
         `${p.currentStock || 0} ${p.unit || 'pcs'}`,
         p.isLowStock ? 'Low Stock' : 'In Stock',
       ]);
@@ -147,7 +148,7 @@ export default function ReportsPage() {
             </div>
             <div className="report-stat">
               <span className="report-stat-value">
-                ${products.reduce((s, p) => s + (p.currentStock || 0) * (p.price || 0), 0).toFixed(2)}
+                {formatCurrency(products.reduce((s, p) => s + (p.currentStock || 0) * (p.price || 0), 0), currency)}
               </span>
               <span className="report-stat-label">Total Value</span>
             </div>
@@ -176,9 +177,9 @@ export default function ReportsPage() {
                     <td style={{ fontWeight: 500, color: 'var(--text-primary)' }}>{p.name}</td>
                     <td><code className="product-sku">{p.sku}</code></td>
                     <td>{p.category || '—'}</td>
-                    <td>${Number(p.price || 0).toFixed(2)}</td>
+                    <td>{formatCurrency(p.price || 0, currency)}</td>
                     <td>{p.currentStock || 0} {p.unit || 'pcs'}</td>
-                    <td>${((p.currentStock || 0) * (p.price || 0)).toFixed(2)}</td>
+                    <td>{formatCurrency((p.currentStock || 0) * (p.price || 0), currency)}</td>
                     <td>
                       {p.isLowStock ? (
                         <span className="badge badge-warning">Low</span>

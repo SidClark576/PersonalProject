@@ -13,6 +13,7 @@ export default function SettingsPage() {
   // Store profile
   const [storeName, setStoreName] = useState('');
   const [storeAddress, setStoreAddress] = useState('');
+  const [storeCurrency, setStoreCurrency] = useState('USD');
   const [saving, setSaving] = useState(false);
   const [savedMsg, setSavedMsg] = useState('');
 
@@ -28,6 +29,7 @@ export default function SettingsPage() {
     if (activeStore) {
       setStoreName(activeStore.name || '');
       setStoreAddress(activeStore.address || '');
+      setStoreCurrency(activeStore.currency || 'USD');
     }
   }, [activeStore]);
 
@@ -67,6 +69,7 @@ export default function SettingsPage() {
       await updateDoc(doc(db, 'stores', activeStore.id), {
         name: storeName,
         address: storeAddress,
+        currency: storeCurrency,
       });
       setSavedMsg('Store profile saved!');
       setTimeout(() => setSavedMsg(''), 3000);
@@ -169,6 +172,24 @@ export default function SettingsPage() {
                 disabled={!canManage}
                 id="store-address-input"
               />
+            </div>
+            <div className="form-group">
+              <label className="form-label">Currency</label>
+              <select
+                className="form-select"
+                value={storeCurrency}
+                onChange={(e) => setStoreCurrency(e.target.value)}
+                disabled={!canManage}
+                id="store-currency-select"
+              >
+                <option value="USD">USD ($)</option>
+                <option value="EUR">EUR (€)</option>
+                <option value="GBP">GBP (£)</option>
+                <option value="PHP">PHP (₱)</option>
+                <option value="JPY">JPY (¥)</option>
+                <option value="AUD">AUD ($)</option>
+                <option value="CAD">CAD ($)</option>
+              </select>
             </div>
             {canManage && (
               <div className="flex gap-3 items-center">

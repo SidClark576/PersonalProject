@@ -123,7 +123,7 @@ export default function ProductModal({ product, onSave, onClose }) {
 
             <div className="form-row">
               <div className="form-group">
-                <label className="form-label" htmlFor="product-price">Price ($)</label>
+                <label className="form-label" htmlFor="product-price">Price</label>
                 <input
                   id="product-price"
                   name="price"
